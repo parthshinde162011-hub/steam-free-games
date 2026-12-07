@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101117">
-  <meta name="description" content="Play free browser games instantly. No download, no install — just pick a game and play.">
-  <title>Instant Play — Free Browser Games</title>
+  <meta name="theme-color" content="#171a21">
+  <meta name="description" content="Browse free Steam games and instant-play browser games. Find your next game, no matter how you play.">
+  <title>Free Games — Steam + Direct Play</title>
+  <link rel="preconnect" href="https://cdn.akamai.steamstatic.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,65 +14,75 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="Instant Play home">
+  <header class="topbar" id="home">
+    <a class="brand" href="#home" aria-label="Free games home">
       <span class="brand-mark" aria-hidden="true"><span></span></span>
-      <span>INSTANT<span class="brand-accent">PLAY</span></span>
+      <span>FREE<span class="brand-accent">PLAY</span></span>
     </a>
     <a class="topbar-link" href="#games">Browse games <span aria-hidden="true">↘</span></a>
   </header>
 
-  <main id="home">
+  <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="orb orb-one" aria-hidden="true"></div>
       <div class="orb orb-two" aria-hidden="true"></div>
       <div class="hero-content">
-        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> YOUR GAME. RIGHT NOW.</p>
-        <h1 id="hero-title">PLAY INSTANTLY<span>No Download, No Install!</span></h1>
-        <p class="hero-copy">Jump into a quick round or lose yourself for hours.<br class="desktop-break"> Pick a game and play right in your browser.</p>
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span><span id="hero-eyebrow">PICK YOUR WAY TO PLAY</span></p>
+        <h1 id="hero-title">FREE GAMES<span id="hero-subtitle">Steam downloads or instant browser play</span></h1>
+        <p class="hero-copy" id="hero-copy">Find your next favorite from our hand-picked free games.<br class="desktop-break"> Choose how you want to play.</p>
         <form class="search-form" role="search" onsubmit="return false">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
-          <label class="visually-hidden" for="game-search">Search browser games</label>
-          <input id="game-search" type="search" placeholder="Find your next game..." autocomplete="off">
+          <label class="visually-hidden" for="game-search">Search games in the selected tab</label>
+          <input id="game-search" type="search" placeholder="Search games..." autocomplete="off">
           <kbd aria-hidden="true">⌕</kbd>
         </form>
-        <a class="hero-cta" href="#games">Choose your game <span aria-hidden="true">↓</span></a>
+        <a class="hero-cta" href="#games">Browse games <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="hero-footnote"><span aria-hidden="true">✦</span> No downloads <i></i> No installs <i></i> Just play</div>
+      <div class="hero-footnote"><span aria-hidden="true">✦</span><span id="hero-note">Official Steam links or instant browser games</span></div>
     </section>
 
     <section class="games-section" id="games" aria-labelledby="games-title">
+      <div class="mode-switch" role="tablist" aria-label="Choose how to play">
+        <button class="mode-tab active" id="steam-tab" type="button" role="tab" aria-selected="true" aria-controls="games-panel" data-mode="steam"><span aria-hidden="true">🎮</span> STEAM GAMES <span class="tab-detail">— Download</span></button>
+        <button class="mode-tab" id="direct-tab" type="button" role="tab" aria-selected="false" aria-controls="games-panel" data-mode="direct"><span aria-hidden="true">⚡</span> DIRECT PLAY <span class="tab-detail">— No Download</span></button>
+        <span class="tab-underline" aria-hidden="true"></span>
+      </div>
+
       <div class="section-heading">
         <div>
-          <p class="eyebrow section-eyebrow">PICK UP AND PLAY</p>
-          <h2 id="games-title">Your next <span>quick escape</span></h2>
-          <p class="section-copy">A little fun is only one click away.</p>
+          <p class="eyebrow section-eyebrow" id="section-eyebrow">FREE TO PLAY ON STEAM</p>
+          <h2 id="games-title">Choose your <span>next game</span></h2>
+          <p class="section-copy" id="section-copy">Official Steam store links. Steam app and game download required.</p>
         </div>
         <div class="game-count" aria-live="polite"><span id="result-count">12</span> GAMES</div>
       </div>
 
       <nav class="filter-bar" aria-label="Filter games by genre">
         <button class="filter-button active" type="button" data-filter="All" aria-pressed="true">All games</button>
+        <button class="filter-button" type="button" data-filter="Shooter" aria-pressed="false">Shooter</button>
         <button class="filter-button" type="button" data-filter="Racing" aria-pressed="false">Racing</button>
         <button class="filter-button" type="button" data-filter="Puzzle" aria-pressed="false">Puzzle</button>
         <button class="filter-button" type="button" data-filter="Action" aria-pressed="false">Action</button>
-        <button class="filter-button" type="button" data-filter="IO Games" aria-pressed="false">IO Games</button>
+        <button class="filter-button" type="button" data-filter="IO" aria-pressed="false">IO</button>
+        <button class="filter-button" type="button" data-filter="MOBA" aria-pressed="false">MOBA</button>
+        <button class="filter-button" type="button" data-filter="RPG" aria-pressed="false">RPG</button>
       </nav>
 
-      <div class="games-grid" id="games-grid" aria-live="polite"></div>
+      <div class="games-grid" id="games-grid" role="tabpanel" aria-labelledby="steam-tab" aria-live="polite"></div>
       <div class="empty-state" id="empty-state" hidden>
         <span class="empty-orbit" aria-hidden="true"></span>
         <h3>No games found</h3>
-        <p>Try a different title or genre.</p>
+        <p>Try a different title, search, or genre.</p>
         <button class="reset-button" type="button" id="reset-filters">Show all games</button>
       </div>
+      <p class="mode-note" id="mode-note"><span aria-hidden="true">ⓘ</span> Requires Steam App + Download</p>
     </section>
   </main>
 
   <footer class="footer">
-    <a class="footer-brand" href="#home">INSTANT<span>PLAY</span></a>
-    <p>Games are provided by their respective websites. Have fun!</p>
+    <a class="footer-brand" href="#home">FREE<span>PLAY</span></a>
+    <p>Steam games are official Steam links. Direct games are embedded from their official sites.</p>
     <a class="back-top" href="#home">Back to top ↑</a>
   </footer>
 
@@ -80,7 +91,7 @@
       <div class="stage-bar">
         <div class="stage-title"><span class="stage-live" aria-hidden="true"></span><span id="stage-game-name">Now playing</span></div>
         <div class="stage-controls">
-          <a class="stage-open" id="open-new-tab" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open game in a new tab">Open in new tab <span aria-hidden="true">↗</span></a>
+          <a class="stage-open" id="open-new-tab" href="#" target="_blank" rel="noopener noreferrer">Open in new tab <span aria-hidden="true">↗</span></a>
           <button class="stage-fullscreen" id="fullscreen-button" type="button" aria-label="Enter fullscreen"><span aria-hidden="true">⛶</span><span class="fullscreen-label">Fullscreen</span></button>
           <button class="stage-close" id="close-game" type="button" aria-label="Close game">×</button>
         </div>
@@ -89,7 +100,7 @@
         <div class="frame-loading" id="frame-loading"><span class="loader"></span><span>Loading game...</span></div>
         <iframe id="game-frame" title="Browser game" allow="fullscreen; autoplay; gamepad; keyboard-map" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
-      <div class="stage-footer"><h2 id="dialog-title"></h2><span>Tip: Use the fullscreen button for a bigger view.</span></div>
+      <div class="stage-footer"><h2 id="dialog-title"></h2><span>Some game sites block embeds. If it doesn't load, use “Open in new tab”.</span></div>
     </div>
   </dialog>
 </body>
